@@ -137,7 +137,7 @@ class Server {
                         const originalEnd = res.end.bind(res);
                         res.end = (chunk, encoding, callback) => {
                             const ct = res.getHeader('Content-Type') || '';
-                            if (chunk && ct.includes('application/json')) {
+                            if (chunk && ct.includes('application/json') && res.statusCode < 400) {
                                 try {
                                     const encrypted = CryptoJS.AES.encrypt(chunk.toString(), key).toString();
                                     return originalEnd(encrypted, encoding, callback);

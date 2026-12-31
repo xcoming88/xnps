@@ -38,8 +38,10 @@ class UserHandler extends Handler {
      * 统一身份解析方法：从请求签名 Cookie 中获取当前登录用户 ID（禁止未签名 Base64 回退）
      * @returns {number|null} 用户ID，未登录或签名校验失败返回 null
      */
-    getUserId() {
-        const cookie = this.req.headers.cookie || '';
+    getUserId(req = null) {
+        const targetReq = req || this.req;
+        if (!targetReq || !targetReq.headers) return null;
+        const cookie = targetReq.headers.cookie || '';
         const match = cookie.match(/(?:^|;\s*)xnps_user=([^;]+)/);
         if (!match) return null;
 

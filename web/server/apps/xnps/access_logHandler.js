@@ -8,7 +8,7 @@ class AccessLogHandler extends Handler {
 
     _getUserId() {
         const userHandler = this.server.routeHandlers['/user'];
-        return userHandler ? userHandler.getUserId() : null;
+        return userHandler ? userHandler.getUserId(this.req) : null;
     }
 
     async list() {

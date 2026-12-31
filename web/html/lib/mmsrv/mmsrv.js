@@ -207,7 +207,8 @@ function createDeferredRequest(route, member) {
 }
 
 // 📬 核心辅助：原子化 POST 调度器
-mmsrv._post = async function (url, payload) {
+mmsrv._post = async function (url, payload, _retried) {
+    if (!mmsrv.encryptionKey) mmsrv._syncKey();
     let body = JSON.stringify(payload);
     if (mmsrv.encryptionKey) body = mmsrv._encrypt(body);
 
@@ -220,12 +221,26 @@ mmsrv._post = async function (url, payload) {
     if (!response.ok) {
         let errText = '';
         try { errText = await response.text(); } catch (e) { }
-        if (mmsrv.encryptionKey) errText = mmsrv._decrypt(errText);
-        throw new Error(`HTTP Error: ${response.status} ${errText}`);
+        if (errText && !errText.trim().startsWith('{') && mmsrv.encryptionKey) {
+            errText = mmsrv._decrypt(errText);
+        }
+        // 密钥不同步导致 403 解密失败时，重新从响应 Cookie 同步密钥并自动重试一次
+        if (response.status === 403 && !_retried) {
+            mmsrv._syncKey();
+            return mmsrv._post(url, payload, true);
+        }
+        let msg = errText;
+        try {
+            const parsed = JSON.parse(errText);
+            if (parsed && parsed.error) msg = parsed.error;
+        } catch (e) { }
+        throw new Error(msg || `请求失败 (HTTP ${response.status})`);
     }
 
     let resData = await response.text();
-    if (mmsrv.encryptionKey) resData = mmsrv._decrypt(resData);
+    if (mmsrv.encryptionKey && resData && !resData.trim().startsWith('{')) {
+        resData = mmsrv._decrypt(resData);
+    }
 
     try {
         const result = JSON.parse(resData);

@@ -30,20 +30,19 @@ const User = {
         const cookieValue = match ? match[1] : null;
         if (!cookieValue) return null;
 
-        const key = mmsrv.encryptionKey;
         try {
-            if (key) {
-                // 加密模式：AES 解密
-                const ciphertext = cookieValue.slice(0, -key.length);
-                const bytes = CryptoJS.AES.decrypt(ciphertext, key);
-                const decryptedStr = bytes.toString(CryptoJS.enc.Utf8);
-                return decryptedStr ? JSON.parse(decryptedStr) : null;
-            } else {
-                // 非加密模式：Base64 解码
-                return JSON.parse(atob(cookieValue));
+            // 新版 HMAC 签名格式：<base64url(payloadJSON)>.<sig>
+            if (cookieValue.includes('.')) {
+                const payloadB64 = cookieValue.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+                const pad = payloadB64.length % 4 ? '='.repeat(4 - (payloadB64.length % 4)) : '';
+                const binStr = atob(payloadB64 + pad);
+                const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+                const jsonStr = new TextDecoder('utf-8').decode(bytes);
+                return JSON.parse(jsonStr);
             }
+            // 兼容旧版明文 Base64
+            return JSON.parse(atob(cookieValue));
         } catch (e) {
-            console.error('Parse user cookie error:', e);
             return null;
         }
     },
@@ -134,7 +133,7 @@ const User = {
                     </div>
                     <div style="margin-bottom: 18px;">
                         <label class="label">密码</label>
-                        <input id="password" type="password" style="width:100%; height:38px;" />
+                        <input id="password" type="text" style="width:100%; height:38px;" />
                     </div>
                     <div style="text-align: right;">
                         <a href="/html/apps/xnps/help.html" target="_blank" style="color:#2a5298; text-decoration:none; font-size:13px;">使用帮助与客户端下载 &raquo;</a>
@@ -225,11 +224,11 @@ const User = {
                     </div>
                     <div style="margin-bottom: 14px;">
                         <label class="label">密码 (至少6位)</label>
-                        <input id="regPassword" type="password" style="width:100%; height:34px;" />
+                        <input id="regPassword" type="text" style="width:100%; height:34px;" />
                     </div>
                     <div style="margin-bottom: 10px;">
                         <label class="label">确认密码</label>
-                        <input id="regPasswordConfirm" type="password" style="width:100%; height:34px;" />
+                        <input id="regPasswordConfirm" type="text" style="width:100%; height:34px;" />
                     </div>
                 </div>
             `;
@@ -305,15 +304,15 @@ const User = {
                 <div id="accountDialog" style="padding: 25px; display:none; overflow:hidden">
                     <div style="margin-bottom: 15px;">
                         <label class="label">当前密码</label>
-                        <input id="oldPassword" type="password" style="width:100%; height:32px;" />
+                        <input id="oldPassword" type="text" style="width:100%; height:32px;" />
                     </div>
                     <div style="margin-bottom: 15px;">
                         <label class="label">新密码</label>
-                        <input id="newPassword" type="password" style="width:100%; height:32px;" />
+                        <input id="newPassword" type="text" style="width:100%; height:32px;" />
                     </div>
                     <div style="margin-bottom: 15px;">
                         <label class="label">确认新密码</label>
-                        <input id="confirmPassword" type="password" style="width:100%; height:32px;" />
+                        <input id="confirmPassword" type="text" style="width:100%; height:32px;" />
                     </div>
                 </div>
             `;
