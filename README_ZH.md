@@ -54,7 +54,9 @@ xnps/
   - 自定义业务映射端口（建议 `10000 ~ 49000`）
 
 ### 2. 初始化数据库与配置文件
-1. 在 PostgreSQL 中创建数据库（如 `xnps`），并导入 `web/db/xnps/sql/` 目录下的建表 SQL。
+> 也可以直接前往 [GitHub Releases](https://github.com/xcoming88/xnps/releases/latest) 下载预打包好的 **`xnps-server.zip`**（服务端）、**`XNPC-Desktop.exe`**（Windows 托盘客户端）与 **`xnpc-client.zip`**（Linux 客户端）。
+
+1. 在 PostgreSQL 中创建数据库（如 `xnps`），复制 `web/db/config.example.json` 为 `web/db/config.json` 后运行 `node web/db/create.js all` 一键建表（或手动导入 `web/db/xnps/sql/` 下全部 8 个 `.sql` 文件）。
 2. 复制配置模板并填写真实数据库连接与随机 `cookie_secret`：
    ```bash
    cp web/server/apps/xnps/config.example.json web/server/apps/xnps/config.json

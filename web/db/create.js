@@ -4,7 +4,7 @@ const { Client } = require('pg');
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 
-const tableOrder = ['user', 'npc_client', 'port_mapping', 'access_log', 'traffic_stats'];
+const tableOrder = ['user', 'npc_client', 'port_mapping', 'access_log', 'traffic_stats', 'ddns_provder', 'ddns', 'ssl_cert'];
 
 async function executeSqlFile(client, sqlFilePath) {
     const sql = fs.readFileSync(sqlFilePath, 'utf8');
@@ -23,7 +23,7 @@ async function createTable(tableName) {
     try {
         await client.connect();
         
-        const sqlFilePath = path.join(__dirname, 'sql', `${tableName}.sql`);
+        const sqlFilePath = path.join(__dirname, 'xnps', 'sql', `${tableName}.sql`);
         
         if (!fs.existsSync(sqlFilePath)) {
             console.error(`❌ 错误：SQL文件不存在 - ${sqlFilePath}`);
@@ -51,7 +51,7 @@ async function createAllTables() {
         console.log('========================================');
         
         for (const tableName of tableOrder) {
-            const sqlFilePath = path.join(__dirname, 'sql', `${tableName}.sql`);
+            const sqlFilePath = path.join(__dirname, 'xnps', 'sql', `${tableName}.sql`);
             
             if (!fs.existsSync(sqlFilePath)) {
                 console.warn(`⚠️ 警告：SQL文件不存在 - ${sqlFilePath}，跳过`);

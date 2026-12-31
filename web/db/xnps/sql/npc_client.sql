@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS npc_client (
     client_key VARCHAR(255) UNIQUE NOT NULL,
     connect_ip VARCHAR(50),
     connect_port INTEGER,
+    udp_endpoint VARCHAR(80),
+    public_reachable SMALLINT DEFAULT 0,
     protocol VARCHAR(10) DEFAULT 'tcp',
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),

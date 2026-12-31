@@ -7,8 +7,18 @@
 
 <p align="center">
   <a href="./README_ZH.md">中文文档 (Chinese)</a> |
-  <a href="./README_EN.md">English Documentation</a>
+  <a href="./README_EN.md">English Documentation</a> |
+  <a href="https://github.com/xcoming88/xnps/releases/latest">Downloads / 下载安装包</a>
 </p>
+
+---
+
+## Downloads / 安装包下载
+
+Visit [GitHub Releases](https://github.com/xcoming88/xnps/releases/latest) to download prebuilt packages:
+- **Linux Server / 服务端**: `xnps-server.zip` (includes `xnps_server`, Web dashboard, and PostgreSQL schema SQL)
+- **Windows Client / Windows 客户端**: `XNPC-Desktop.exe` (single-file tray app)
+- **Linux Client / Linux 客户端**: `xnpc-client.zip` (Node.js client + interactive `setup.js`)
 
 ---
 

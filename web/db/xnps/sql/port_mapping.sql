@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS port_mapping (
     target_host VARCHAR(255) NOT NULL,
     target_port INTEGER NOT NULL,
     protocol VARCHAR(10) DEFAULT 'tcp',
+    p2p_enabled SMALLINT DEFAULT 1,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
     status SMALLINT DEFAULT 1,

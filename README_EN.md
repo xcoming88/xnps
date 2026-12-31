@@ -54,7 +54,9 @@ xnps/
   - Custom mapped service ports (recommended range `10000 - 49000`)
 
 ### 2. Database & Configuration
-1. Create a PostgreSQL database (e.g. `xnps`) and run the SQL schema files in `web/db/xnps/sql/`.
+> Prebuilt packages (**`xnps-server.zip`** for Linux server, **`XNPC-Desktop.exe`** for Windows tray client, and **`xnpc-client.zip`** for Linux client) are available on [GitHub Releases](https://github.com/xcoming88/xnps/releases/latest).
+
+1. Create a PostgreSQL database (e.g. `xnps`), copy `web/db/config.example.json` to `web/db/config.json`, and run `node web/db/create.js all` to create all 8 tables (or execute the SQL files in `web/db/xnps/sql/`).
 2. Copy the example config and fill in your database settings and a strong random `cookie_secret`:
    ```bash
    cp web/server/apps/xnps/config.example.json web/server/apps/xnps/config.json

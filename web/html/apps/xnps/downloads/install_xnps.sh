@@ -128,8 +128,11 @@ const { Client } = require("pg");
       console.log("  ✅ 已执行建表:", f);
     }
   }
+  await db.query("ALTER TABLE \"user\" ADD COLUMN IF NOT EXISTS is_admin SMALLINT DEFAULT 0");
   await db.query("ALTER TABLE npc_client ADD COLUMN IF NOT EXISTS udp_endpoint VARCHAR(80)");
+  await db.query("ALTER TABLE npc_client ADD COLUMN IF NOT EXISTS public_reachable SMALLINT DEFAULT 0");
   await db.query("ALTER TABLE port_mapping ADD COLUMN IF NOT EXISTS p2p_enabled SMALLINT DEFAULT 1");
+  await db.query("ALTER TABLE ddns ADD COLUMN IF NOT EXISTS auto_update SMALLINT DEFAULT 1");
   await db.end();
 })().catch(err => {
   console.error("❌ 数据库校验或建表失败:", err.message);
@@ -143,11 +146,13 @@ cp -a "$TMP_STAGE/app/." "$INSTALL_DIR/"
 CFG_FILE="$INSTALL_DIR/web/server/apps/xnps/config.json"
 if [ ! -f "$CFG_FILE" ]; then
   RAND_KEY="$(node -e "console.log(require('crypto').randomBytes(12).toString('base64url'))")"
+  COOKIE_SECRET="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")"
   cat > "$CFG_FILE" <<EOF
 {
     "port": 6001,
     "npc_port": 6002,
     "secretKey": "$RAND_KEY",
+    "cookie_secret": "$COOKIE_SECRET",
     "db": {
         "host": "$DB_HOST",
         "port": $DB_PORT,
@@ -157,7 +162,7 @@ if [ ! -f "$CFG_FILE" ]; then
     }
 }
 EOF
-  echo "✅ 已自动生成配置文件（含独立随机 secretKey）: $CFG_FILE"
+  echo "✅ 已自动生成配置文件（含独立随机 secretKey 与 cookie_secret）: $CFG_FILE"
 fi
 
 echo ""
