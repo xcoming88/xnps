@@ -1,0 +1,31 @@
+# --- 核心依赖与环境 ---
+node_modules/
+.agents
+*.log
+
+# --- 同步与工具临时文件 ---
+sync.ffs_db
+*.ffs_gui
+.DS_Store
+Thumbs.db
+
+# --- 敏感配置与私有文档 ---
+config.json
+**/config.json
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.bak
+xnps_xnpc_部署与环境文档.md
+
+# --- 构建产物与压缩包/可执行文件 ---
+*.zip
+*.exe
+
+# --- 其他 ---
+public/
+min.js/
+dist/

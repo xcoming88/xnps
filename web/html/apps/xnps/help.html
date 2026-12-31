@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-Tunnel (X-NPS / X-NPC) 使用帮助</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            background: #f4f6f9;
+            color: #222;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+            padding: 32px 38px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-top: 0;
+            border-bottom: 2px solid #e8eef5;
+            padding-bottom: 12px;
+        }
+
+        h2 {
+            color: #2a5298;
+            margin-top: 28px;
+            font-size: 18px;
+            border-left: 4px solid #2a5298;
+            padding-left: 10px;
+        }
+
+        h3 {
+            color: #334155;
+            margin-top: 18px;
+            font-size: 15px;
+        }
+
+        code {
+            background: #f1f4f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #c7254e;
+        }
+
+        pre {
+            position: relative;
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 12px 46px 12px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .copy-btn.copied {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #1e3c72;
+        }
+
+        .tip {
+            background: #e6f7ff;
+            border-left: 4px solid #1890ff;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 14px 0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 18px;
+            background: #2a5298;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>X-Tunnel (X-NPS &amp; X-NPC) 使用帮助与下载中心</h1>
+        <p>X-Tunnel 是一套支持 <b>多用户自助注册、P2P UDP 打洞直连、云服务器自动降级中转</b> 的高性能内网穿透系统，包含服务端（XNPS + Web 管理后台）与客户端（Windows 托盘 EXE +
+            跨平台 Node.js）。</p>
+
+        <h2>下载中心 &amp; 一键安装</h2>
+        <table>
+            <tr>
+                <th>组件</th>
+                <th>下载 / 一键安装</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td><b>Windows 桌面客户端</b></td>
+                <td><a href="/html/apps/xnps/downloads/XNPC-Desktop.exe" download>下载 XNPC-Desktop.exe</a></td>
+                <td>单文件零依赖绿色版（缺 Node.js 自动下载配置，支持托盘与 P2P 状态监控）</td>
+            </tr>
+            <tr>
+                <td><b>Linux 客户端</b></td>
+                <td>
+                    <a href="/html/apps/xnps/downloads/xnpc-client.zip" download>下载 xnpc-client.zip</a>
+                    <div style="margin-top:6px;">一键安装（进入目标目录后执行）：<pre><code class="dyn-curl"
+                            data-path="/html/apps/xnps/downloads/install_xnpc.sh">curl -fsSL https://&lt;你的服务器地址&gt;:6001/html/apps/xnps/downloads/install_xnpc.sh | bash</code></pre>
+                    </div>
+                </td>
+                <td>自动检测并安装 Node.js 与 PM2，安装后自动运行 <code>node setup.js</code> 交互式配置；后续可随时运行 <code>node setup.js</code>
+                    修改配置</td>
+            </tr>
+            <tr>
+                <td><b>Linux 服务端</b></td>
+                <td>
+                    <a href="/html/apps/xnps/downloads/xnps-server.zip" download>下载 xnps-server.zip</a>
+                    <div style="margin-top:6px;">一键安装（进入目标目录后执行）：<pre><code class="dyn-curl"
+                            data-path="/html/apps/xnps/downloads/install_xnps.sh">curl -fsSL https://&lt;你的服务器地址&gt;:6001/html/apps/xnps/downloads/install_xnps.sh | bash</code></pre>
+                    </div>
+                </td>
+                <td>含 <code>xnps_server</code>、<code>web</code> 管理端及 PostgreSQL 建表 SQL，自动检测并安装 Node.js 与 PM2</td>
+            </tr>
+        </table>
+
+        <h2>一、服务端使用说明（XNPS + Web 管理端）</h2>
+        <h3>1. 环境与端口规划</h3>
+        <ul>
+            <li><b>运行环境</b>：Node.js 16+ 与 PostgreSQL 数据库。</li>
+            <li><b>核心端口</b>：
+                <ul>
+                    <li><code>6001/TCP</code>：Web 管理后台（HTTPS）。</li>
+                    <li><code>6002/TCP</code>：客户端控制通道与中转数据隧道。</li>
+                    <li><code>6002/UDP</code>：P2P 打洞信令与 NAT 公网端点探测（需在云防火墙放行 UDP 6002）。</li>
+                    <li>自定义业务映射端口（如 <code>25432</code>、<code>20022</code> 等，建议选用 <code>10000 ~ 49000</code>）：按需放行。</li>
+                </ul>
+            </li>
+        </ul>
+        <h3>2. 服务端启动命令（PM2 托管）</h3>
+        <pre>cd &lt;安装目录&gt;/xnps &amp;&amp; pm2 start xnps_server.js --name xnps_server
+cd &lt;安装目录&gt;/web/server/apps/xnps &amp;&amp; pm2 start xnps.js --name xnps_web</pre>
+        <h3>3. Web 管理后台操作流程</h3>
+        <ol>
+            <li><b>注册/登录</b>：访问 <a href="/">管理后台</a>，新用户点击「注册账号」创建自己的账号并自动登录；不同用户的客户端、映射规则、域名解析、证书、日志与流量完全隔离。</li>
+            <li><b>客户端管理</b>：新增客户端节点以获取 32 位 <code>VKey</code>（也可直接在 Windows 客户端界面登录后一键新建），并可查看在线状态、最近连接 IP 与
+                <code>UDP 端点 (P2P)</code>。</li>
+            <li><b>端口映射</b>：填写监听端口（外部访问端口）与内网目标地址（如 <code>127.0.0.1:8080</code> 或 <code>&lt;内网主机IP&gt;:&lt;服务端口&gt;</code>），可按规则开启/关闭 <b>P2P 直连</b>。
+                <ul>
+                    <li>同一监听端口在服务器全局唯一，表单失焦与保存前会自动检测端口冲突。</li>
+                    <li><code>80</code> / <code>443</code> 端口仅允许管理员使用；普通用户建议使用 <code>10000 ~ 49000</code> 之间的端口（避免与系统保留端口或 Windows 动态端口 <code>49152–65535</code> 冲突）。</li>
+                </ul>
+            </li>
+            <li><b>域名解析 (DDNS) &amp; SSL 证书 &amp; 测速</b>：支持阿里云 / DNS.HE 动态域名解析、Let's Encrypt / ZeroSSL 证书签发与自动续期，以及端到端上传/下载测速。</li>
+        </ol>
+
+        <h2>二、客户端使用说明（Windows EXE &amp; Linux Node）</h2>
+        <h3>1. Windows 桌面托盘客户端（XNPC-Desktop.exe）</h3>
+        <ul>
+            <li><b>单文件零依赖</b>：将 <code>XNPC-Desktop.exe</code> 复制到任意 Windows 电脑即可双击运行；若未安装 Node.js，界面会自动带进度条下载便携版并完成配置。
+            </li>
+            <li><b>账号登录 / 密钥配置</b>：
+                <ul>
+                    <li>方式 A（推荐）：填写服务端地址与端口（<code>6002</code>），输入在 Web 注册的「账号/密码」点击 <b>「登录获取」</b>，在下拉框选择已有客户端，或点击
+                        <b>「新建客户端」</b> 自动创建并绑定。</li>
+                    <li>方式 B：直接粘贴 Web 后台复制的 <code>VKey</code>，点击「保存配置并重连」。</li>
+                </ul>
+            </li>
+            <li><b>托盘图标状态</b>：<b>绿色</b> = 已连服务端且 P2P 打洞直连中；<b>蓝色</b> = 已连服务端（待机或走云中转）；<b>红色</b> = 未连接/重连中。</li>
+            <li><b>日常使用</b>：勾选「开机自动启动」后以普通用户权限无感自启；点击右上角 <code>×</code> 最小化到右下角托盘，右键托盘「退出」会同步停止后台 <code>xnpc</code> 进程。
+            </li>
+        </ul>
+
+        <h3>2. Linux / 无头环境客户端（xnpc_client.js）</h3>
+        <p>编辑 <code>xnpc/config.json</code>（可直接填 <code>VKey</code>，或留空 <code>VKey</code> 并填入
+            <code>username</code>/<code>password</code> 自动获取）：</p>
+        <pre>{
+  "xnps_address": "your-server-ip-or-domain",
+  "npc_port": 6002,
+  "VKey": "你的32位客户端密钥",
+  "visitor_enabled": true
+}</pre>
+        <p>使用 <code>pm2 start xnpc_client.js --name xnpc_client</code> 启动即可。</p>
+
+        <h2>三、如何访问内网资源（P2P 直连 vs 云中转）</h2>
+        <table>
+            <tr>
+                <th>访问方式</th>
+                <th>适用场景</th>
+                <th>连接地址示例</th>
+                <th>传输路径</th>
+            </tr>
+            <tr>
+                <td><b>直接访问公网域名</b></td>
+                <td>未安装客户端的电脑/手机/浏览器</td>
+                <td><code>your-server-domain.com:25432</code></td>
+                <td>云服务器中转</td>
+            </tr>
+            <tr>
+                <td><b>安装 XNPC 客户端</b></td>
+                <td>公司电脑/远程虚拟机（推荐）</td>
+                <td><code>127.0.0.1:25432</code></td>
+                <td><b>优先 P2P UDP 打洞直连</b>，3 秒失败自动降级云中转</td>
+            </tr>
+        </table>
+
+        <div class="tip">
+            <b>重要提示：</b>每台运行 <code>XNPC-Desktop.exe</code> 或 <code>xnpc_client.js</code>
+            的设备必须使用<b>各自独立的客户端（VKey）</b>；若两台设备共用同一个 VKey，会导致在服务端互相踢下线循环重连。
+        </div>
+
+        <h2>四、域名解析（DDNS）操作说明</h2>
+        <p>当您的客户端所在网络具备<b>公网可达的 IPv6 或 IPv4 地址</b>时，可通过本功能将客户端最新公网 IP 自动同步到您的域名解析记录（支持阿里云 DNS 与 DNS.HE），各用户的 API 密钥独立存储、互不共用。</p>
+        <ol>
+            <li><b>配置服务商密钥</b>：进入管理后台「域名解析」→ 点击「服务商密钥管理」，选择服务商（阿里云 / DNS.HE）并填写您自己的 <code>AccessKey ID</code> 与 <code>AccessKey Secret</code>（保存后后端自动脱敏显示）。</li>
+            <li><b>新增解析规则</b>：点击「新增解析」，选择已绑定的客户端、服务商，并填写目标域名（例如 <code>home.example.com</code>）。</li>
+            <li><b>公网可达校验与自动上报</b>：
+                <ul>
+                    <li>客户端上线后，服务端会自动反向探测该客户端是否可从公网直接连通。</li>
+                    <li>仅当探测结果为<b>公网可达</b>时，才允许勾选该记录的「自动上报」开关并更新到域名服务商。</li>
+                    <li>若客户端位于 NAT 或防火墙之后（公网不可直连），系统仅保存探测到的地址供 P2P 打洞参考，不会错误上报到域名平台。</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>五、SSL 证书管理操作说明</h2>
+        <p>系统内置 ACME 证书签发与自动续期功能，支持 <b>Let's Encrypt</b>（无需额外账号，系统自动生成独立 ACME 账号）与 <b>ZeroSSL</b>（需自填 EAB KID / HMAC），各用户的证书、DNS 密钥与部署配置完全隔离。</p>
+        <ol>
+            <li><b>新增证书记录</b>：进入「证书管理」→ 点击「新增证书」，填写域名（支持多域名用逗号分隔，支持通配符如 <code>*.example.com</code>），选择 CA 机构与 DNS 验证方式：
+                <ul>
+                    <li><b>自动 DNS 验证（推荐）</b>：选择阿里云或 DNS.HE 并填入您自己的 DNS API 密钥，勾选「自动续期」后，系统会自动添加并清理 <code>_acme-challenge</code> TXT 记录，并在到期前 30 天内自动续签。</li>
+                    <li><b>手动 DNS 验证</b>：无需提供 API 密钥。保存后点击「手动申请」获取 TXT 主机记录与记录值，前往您的域名控制台添加并等待生效后，再点击「验证并签发」。</li>
+                </ul>
+            </li>
+            <li><b>下载或自动部署证书</b>：
+                <ul>
+                    <li><b>手动下载</b>：签发成功后点击「下载证书」，可获取包含通用 PEM（<code>fullchain.pem</code> / <code>privkey.pem</code>）、Nginx（<code>.crt</code> / <code>.key</code>）与 Apache 拆分格式的 ZIP 压缩包。</li>
+                    <li><b>SSH 自动部署（可选）</b>：在证书配置中填写<b>您自己的公网服务器</b> SSH 主机、端口、用户名、密码、远程证书目录及重载命令（如 <code>nginx -s reload</code>）。签发或自动续期成功后，系统会自动上传证书并执行重载命令。</li>
+                </ul>
+            </li>
+        </ol>
+        <div class="tip">
+            <b>SSH 部署安全限制：</b>普通用户的 SSH 自动部署仅允许连接您自己的外部公网服务器，禁止将目标主机设为 <code>127.0.0.1</code>、<code>localhost</code>、私有内网段或当前穿透服务器地址（域名解析指向上述地址同样会被拦截）。
+        </div>
+
+        <h2>六、常见问题排查</h2>
+        <ul>
+            <li><b>无法通过 IPv6 连接服务端？</b> 若当前网络（如部分公司内网）不支持 IPv6，请将服务端地址改为服务器的公网 IPv4 地址。</li>
+            <li><b>点击「登录获取」后「选择客户端」仍为空？</b> 说明该新账号下还没有创建过客户端节点，直接点击右侧「新建客户端」即可自动创建并上线。</li>
+            <li><b>提示端口冲突或 80/443 无权使用？</b> 同一监听端口在服务器全局不可重复占用，且 <code>80</code>/<code>443</code> 仅限管理员使用；请更换 <code>10000 ~ 49000</code> 范围内的其他空闲端口。</li>
+            <li><b>Windows 本地代理提示 <code>EACCES: permission denied</code>？</b> 通常是映射端口落在了 Windows 动态/保留端口段（<code>49152–65535</code>）内被系统或其他程序临时占用，建议在后台改为 <code>49000</code> 以下的固定端口。</li>
+        </ul>
+
+        <a class="back" href="/">返回管理后台</a>
+    </div>
+    <script>
+        (function () {
+            var origin = window.location.origin || '';
+            if (origin && origin !== 'null') {
+                var els = document.querySelectorAll('.dyn-curl');
+                for (var i = 0; i < els.length; i++) {
+                    var p = els[i].getAttribute('data-path');
+                    els[i].textContent = 'curl -fsSL ' + origin + p + ' | bash';
+                }
+            }
+
+            var copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+            var checkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+            var pres = document.querySelectorAll('pre');
+            for (var j = 0; j < pres.length; j++) {
+                (function (pre) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'copy-btn';
+                    btn.title = '复制命令';
+                    btn.innerHTML = copySvg;
+                    btn.onclick = function () {
+                        var codeEl = pre.querySelector('code');
+                        var text = (codeEl ? codeEl.textContent : pre.textContent).trim();
+                        var ok = function () {
+                            btn.classList.add('copied');
+                            btn.innerHTML = checkSvg;
+                            setTimeout(function () { btn.classList.remove('copied'); btn.innerHTML = copySvg; }, 1500);
+                        };
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
+                        } else {
+                            fallbackCopy(text, ok);
+                        }
+                    };
+                    pre.appendChild(btn);
+                })(pres[j]);
+            }
+
+            function fallbackCopy(text, cb) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); cb(); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        })();
+    </script>
+</body>
+
+</html>
